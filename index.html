@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff4dc">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Colors · Dear Kids</title>
+<link rel="icon" type="image/png" href="https://dearkids.github.io/favicon.png">
+<link rel="apple-touch-icon" href="https://dearkids.github.io/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+Devanagari:wght@500;700&family=Noto+Sans+Tamil:wght@500;700&family=Noto+Sans+Telugu:wght@500;700&family=Noto+Sans+Kannada:wght@500;700&family=Noto+Sans+Malayalam:wght@500;700&family=Noto+Sans+Bengali:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff4dc; --card:#fff; --ink:#33260f; --muted:#7c6a48; --line:#f0dfb8;
+  --pri:#d9480f; --ok:#1fa971; --bad:#e5484d; --r:20px;
+  --en:#2468d6; --hi:#c25500; --ta:#c42b62; --te:#0a7f71; --kn:#9a5c00; --ml:#23803a; --bn:#6a3fd6; --de:#4a5560; --fr:#a8327f;
+  --font:'Baloo 2','Noto Sans Devanagari','Noto Sans Tamil','Noto Sans Telugu','Noto Sans Kannada','Noto Sans Malayalam','Noto Sans Bengali',system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}
+body{min-height:100vh;min-height:100dvh;overscroll-behavior-y:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  background:linear-gradient(180deg,#e4e0ff 0,#fff4dc 260px) no-repeat,var(--bg)}
+button,a{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation;padding:0}
+.app{max-width:520px;margin:0 auto;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.hidden{display:none!important}
+
+.topnav{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.topnav .sp{flex:1}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 14px;border:2px solid var(--line);border-radius:24px;background:var(--card);font-size:16px;text-decoration:none;white-space:nowrap}
+.ibtn .em{font-size:24px;line-height:1}
+.ibtn.ico{padding:0;width:52px}
+.ibtn.dk{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,#ff6b6b,#ffb347,#ffe066,#6ee08a,#5fb4ff,#a08cff) border-box;font-weight:700}
+.ibtn:active{transform:scale(.95)}
+@media (max-width:340px){.ibtn.dk .tx{display:none}.ibtn.dk{width:52px;padding:0}}
+.h1{font-size:26px;text-align:center;margin:0;font-weight:800;line-height:1.15}
+.sub{color:var(--muted);text-align:center;margin:0 0 8px;font-size:15px;line-height:1.25}
+
+/* home */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.card{position:relative;background:var(--card);border-radius:var(--r);padding:8px 4px;text-align:center;box-shadow:0 4px 0 rgba(120,80,0,.16);min-height:108px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.card:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(120,80,0,.16)}
+.card .em{font-size:44px;line-height:1.1}
+.card .tx{font-size:18px;font-weight:800;line-height:1.1}
+.card .sm{font-size:13px;color:#5c4b2b;line-height:1.15}
+.card .stars{position:absolute;top:3px;right:6px;font-size:11px;letter-spacing:-2px}
+.four .card{min-height:98px;justify-content:flex-start;padding-top:14px}.four .card .em{font-size:34px}.four .card .tx{font-size:14.5px}
+.a1{background:#ffd9d0}.a2{background:#ffe9a8}.a3{background:#cfeeff}.a4{background:#d5f3cf}.a5{background:#eadcff}.a6{background:#ffdcec}.a7{background:#cdf1ea}
+.seclab{font-weight:800;font-size:15px;color:var(--muted);margin:8px 4px 4px}
+.langsum{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;background:var(--card);border-radius:var(--r);padding:8px 14px;box-shadow:0 3px 0 var(--line);text-align:left}
+.langsum .em{font-size:30px}.langsum .t{font-weight:800;font-size:16px;line-height:1.1}.langsum .s{font-size:13px;color:var(--muted);line-height:1.3}
+
+/* languages */
+.lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.ltile{position:relative;background:var(--card);border:3px solid var(--line);border-radius:var(--r);min-height:104px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ltile .ch{font-size:36px;font-weight:700;line-height:1.25}.ltile .nm{font-size:15px;font-weight:700;line-height:1.25}.ltile .tg{font-size:12px;color:var(--muted)}
+.ltile.on{border-color:var(--ok);background:#e9fbf2}
+.ltile.on::after{content:"✅";position:absolute;top:4px;right:6px;font-size:15px}
+
+/* train and month cards */
+.train{display:grid;grid-template-columns:repeat(12,1fr);gap:8px 6px}
+.train .coach{grid-column:span 3}.train .coach:nth-child(n+6){grid-column:span 4}
+.coach{position:relative;height:70px;border-radius:14px 14px 10px 10px;background:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border:3px solid transparent;color:#2b1e08;margin-bottom:8px}
+.coach::before,.coach::after{content:"";position:absolute;bottom:-11px;width:14px;height:14px;border-radius:50%;background:#574a35;border:3px solid #c9b88f}
+.coach::before{left:12%}.coach::after{right:12%}
+.coach svg{display:block}
+.coach .n{font-size:14px;font-weight:800;line-height:1.1}
+.train .coach.engine{grid-column:span 6;grid-row:span 2;height:auto;margin:0;background:none;font-size:138px;line-height:1;overflow:visible}
+.coach.engine::before,.coach.engine::after{display:none}
+.coach.sel,.mon.sel{border-color:#33260f;transform:translateY(-3px)}
+.coach.today::marker{content:""}
+.pin{position:absolute;top:-9px;right:-4px;font-size:18px;line-height:1}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mon{position:relative;height:60px;border-radius:14px;background:var(--c);border:3px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2b1e08}
+.mon .em{font-size:25px;line-height:1.1}.mon .n{font-size:14px;font-weight:800;line-height:1.1}
+.big{margin-top:8px;background:var(--card);border-radius:var(--r);box-shadow:0 4px 0 var(--line);padding:8px 10px;border-top:8px solid var(--c)}
+.big .top{display:flex;align-items:center;gap:10px}
+.big .pic{width:60px;height:60px;display:grid;place-items:center;font-size:48px;line-height:1;flex:none}
+.big .nm{font-size:27px;font-weight:800;line-height:1.05;color:var(--en)}
+.big .inf{font-size:14px;color:var(--muted);line-height:1.2}
+.rnd{margin-left:auto;width:48px;height:48px;border-radius:50%;background:#e3efff;font-size:22px;flex:none}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.words.one{grid-template-columns:1fr}
+.words.many{grid-template-columns:repeat(3,minmax(0,1fr))}.words.many .w{padding:1px 6px;justify-content:center;text-align:center}.words.many .sp{display:none}
+.words.many .t{white-space:nowrap}.eq .words.many .w{padding:1px 2px}.eq .words.many .t{white-space:normal;overflow-wrap:normal;font-size:12.5px;line-height:1.2}
+.w{display:flex;align-items:center;gap:6px;min-height:44px;border-radius:12px;padding:1px 8px;background:color-mix(in srgb,var(--lc) 10%,#fff);text-align:left;min-width:0}
+.w .t{font-size:18px;font-weight:700;color:var(--lc);line-height:1.3;min-width:0;overflow-wrap:anywhere}
+.w .t small{display:block;font-size:11px;font-weight:700;color:var(--muted);line-height:1}
+.w.now{outline:3px solid var(--lc)}
+.w .sp{margin-left:auto;font-size:14px}
+.w.long .t{font-size:15px}
+.ctrl{display:flex;gap:8px;margin-top:10px}
+.pill{flex:1;min-height:48px;border-radius:24px;background:var(--card);border:2px solid var(--line);font-weight:800;font-size:16px;white-space:nowrap}
+.pill.pri{background:var(--pri);border-color:var(--pri);color:#fff;flex:1.6}
+
+.lvbar button.on,.chip.on{background:#33260f;color:#fff;border-color:#33260f}
+/* rainbow and color cards */
+.w .t{color:var(--ink)}
+.bow{display:block;width:100%;height:auto;max-height:23vh}
+.bow path{cursor:pointer;transition:opacity .2s,stroke-width .2s}
+.bow.pick path{opacity:.45}.bow.pick path.sel{opacity:1;stroke-width:19}
+.vib{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:6px}
+.vib button{height:46px;border-radius:12px;background:var(--c);color:var(--ci);font-size:21px;font-weight:800;border:3px solid transparent}
+.vib button.sel{border-color:#33260f;transform:translateY(-3px)}
+.mon.sw{color:var(--ci);box-shadow:inset 0 0 0 1px rgba(60,40,0,.25)}
+.mon.sw .n{font-size:15px}
+.big .nm{color:var(--ink)}
+.sg{display:block}
+/* prism and why screens */
+.lab_{display:block;width:100%;height:auto;border-radius:var(--r);background:#1b1d3a;touch-action:manipulation}
+.lab_ .beam{transition:opacity .4s}
+.lab_ #prism{cursor:pointer;transition:transform .7s ease}
+.lab_ .band{opacity:0;transition:opacity .35s;cursor:pointer}
+.lab_.split .band{opacity:.95}.lab_.split .thru{opacity:0}.lab_ .inn{opacity:0;transition:opacity .4s}.lab_.split .inn{opacity:1}
+.lab_.one .band{opacity:.22}.lab_.one .band.sel{opacity:1}
+.cap{background:var(--card);border-radius:var(--r);box-shadow:0 4px 0 var(--line);padding:8px 10px;margin-top:8px;display:flex;align-items:center;gap:10px;min-height:108px}
+.cap p{margin:0;flex:1;font-size:18px;font-weight:700;line-height:1.25}
+.things{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.things button{height:62px;border-radius:14px;background:var(--card);border:3px solid var(--line);font-size:34px;line-height:1}
+.things button.on{border-color:#33260f}
+.ray{stroke-linecap:round;stroke-dasharray:240;animation:ray .7s ease-out backwards}
+.ray.b{animation-delay:.75s}
+@keyframes ray{from{stroke-dashoffset:240}to{stroke-dashoffset:0}}
+
+/* setup */
+.setbox{background:var(--card);border-radius:var(--r);padding:8px 12px 10px;margin-bottom:8px;box-shadow:0 3px 0 var(--line)}
+.setbox .lab{font-weight:800;color:var(--muted);font-size:14px;margin-bottom:4px}
+.rg{display:flex;flex-wrap:wrap;gap:6px}
+#suLang{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}#suLang .chip{padding:0;font-size:11.5px;white-space:nowrap}
+.setbox .chip{min-height:44px}
+.chip{min-height:44px;padding:0 13px;border-radius:22px;background:#fff8e8;border:2px solid var(--line);font-weight:700;font-size:15px}
+.lvnote{margin:5px 2px 0;font-size:13px;color:var(--muted);line-height:1.25}
+.go{display:block;width:100%;min-height:54px;border-radius:18px;background:var(--ok);color:#fff;font-size:21px;font-weight:800;box-shadow:0 4px 0 #147a50}
+.go{background:#14804f}
+
+/* games */
+.lvbar{display:flex;gap:6px;margin-bottom:6px}
+.lvbar button{flex:1;min-height:44px;border-radius:999px;background:var(--card);border:2px solid var(--line);font-weight:700;font-size:14px;white-space:nowrap}
+.phead{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.prog{flex:1;height:12px;border-radius:8px;background:#f1e2bd;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb020,#ff6b3d);transition:width .3s}
+.cnt{font-weight:800;font-size:15px;color:var(--muted)}
+.prompt{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:var(--r);box-shadow:0 3px 0 var(--line);padding:8px 10px;margin-bottom:10px;min-height:68px}
+.prompt .say{width:52px;height:52px;border-radius:16px;background:var(--pri);font-size:26px;flex:none}
+.prompt .pt{flex:1;font-size:22px;font-weight:800;line-height:1.2;min-width:0}
+.prompt .pt small{display:block;font-size:14px;color:var(--muted);font-weight:700}
+.prompt .pt.hid b{color:transparent;text-shadow:0 0 14px rgba(60,40,0,.55)}
+.prompt .pt i{display:none;font-style:normal;font-size:18px}.prompt .pt.hid i{display:inline}.prompt .pt.hid i+b,.prompt .pt.hid b:has(+i){display:none}
+.prompt .eye{width:44px;height:44px;border-radius:12px;background:#fff0cf;font-size:20px;flex:none}
+.seq{display:flex;align-items:stretch;justify-content:center;gap:6px;margin-bottom:12px}
+.opts{display:grid;gap:10px}
+.opt{position:relative;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:6px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:98px;min-width:0;border-bottom-width:7px;border-bottom-color:var(--c,var(--line))}
+.opt.words-only{min-height:80px;border-bottom-color:var(--line)}
+.opt .em{font-size:40px;line-height:1.1}
+.opt .nm{font-size:18px;font-weight:800;line-height:1.3;text-align:center;white-space:nowrap}
+.opt .nm.long{font-size:15px}
+.opt small{font-size:12px;color:var(--muted);font-weight:700;line-height:1.1}
+.opt.ok{border-color:var(--ok);background:#e2f9ee}.opt.bad{border-color:var(--bad);background:#ffe5e6;animation:shake .35s}
+.opt.blink{animation:blinkb .5s infinite alternate}
+.opt.gone{visibility:hidden}
+.seq .opt{flex:1;max-width:130px;min-height:92px;border-style:solid}
+.opt.q{border-style:dashed;border-color:var(--pri);background:#fff3e6;font-size:36px;font-weight:800;color:var(--pri)}
+.track{display:grid;gap:5px;background:#fbe7b8;border-radius:16px;padding:7px 6px;margin-bottom:10px}
+.ls{min-width:0;height:74px;border-radius:12px;border:2px dashed #b99a55;background:#fff8e8;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;line-height:1}
+.ls .em{font-size:26px}.ls .k{font-size:12px;font-weight:800;color:#6b5730;margin-top:3px}
+.track.two .ls{height:62px}
+.ls.given,.ls.done{border-style:solid;border-color:rgba(60,40,0,.35);background:var(--c)}.ls.given .k,.ls.done .k{color:var(--ci);font-size:22px;margin:0}.ls .k{font-size:18px}.ls.ghost{background:color-mix(in srgb,var(--c) 30%,#fff)}.ls.ghost .k{color:#33260f}.ls.done{border-color:var(--ok)}
+.ls.ghost .em,.ls.ghost svg{opacity:.3}
+.ls.next{border-color:var(--pri);border-width:3px;background:#fff}
+.pool .opt{min-height:84px}.pool .opt .em{font-size:30px}.pool .opt .nm{font-size:16px}.pool .opt .nm.long{font-size:13px}
+.spic{display:flex;justify-content:center;height:62px;align-items:center;margin-bottom:6px}
+.slots{display:flex;justify-content:center;gap:4px;margin-bottom:14px}
+.slot{flex:0 1 58px;min-width:0;height:56px;border-radius:11px;background:#fff;border:3px solid var(--line);display:grid;place-items:center;font-size:28px;font-weight:800;white-space:nowrap}
+.slot.empty{border-style:dashed;border-color:#b99a55;background:#fff8e8}
+.slot.act{border-style:solid;border-color:var(--pri);box-shadow:0 0 0 3px rgba(217,72,15,.2)}
+.slot.fill{border-color:var(--ok);background:#e2f9ee;animation:pop .25s}
+.tiles{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.tile{min-width:56px;height:54px;padding:0 9px;border-radius:15px;background:#ffc93c;font-size:28px;font-weight:800;line-height:1;box-shadow:0 4px 0 #c98d00}
+.tile:active{transform:translateY(3px);box-shadow:0 1px 0 #c98d00}
+.tile.used{visibility:hidden}.tile.blink{animation:blinkb .5s infinite alternate;outline:3px solid var(--pri)}
+.tile.bad{background:#ff9a9d;animation:shake .35s}
+.nextwrap{height:66px;margin-top:10px}
+@keyframes blinkb{from{box-shadow:0 0 0 0 #ffb020}to{box-shadow:0 0 0 6px rgba(255,176,32,.6)}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.12)}100%{transform:none}}
+.done{text-align:center;background:var(--card);border-radius:var(--r);padding:20px 14px;box-shadow:0 4px 0 var(--line)}
+.done .em{font-size:70px;line-height:1.1}.done .score{font-size:30px;font-weight:800}.done .starrow{font-size:42px;letter-spacing:4px}
+.toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);font-size:92px;opacity:0;pointer-events:none;transition:all .25s;z-index:5}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#33260f;color:#fff;border-radius:16px;padding:10px 16px;font-size:14px;z-index:6;width:max-content;max-width:90vw;text-align:center}
+@media (min-height:720px){.coach{height:80px}.mon{height:70px}.w{min-height:48px}.big .nm{font-size:30px}.card{min-height:124px}}
+ .opt.words-only{min-height:62px}.opt.words-only .nm{font-size:20px}.pool .opt.words-only .nm{font-size:17px}
+/* small phones: everything a little tighter, so no screen needs scrolling */
+@media (max-height:600px){.topnav{margin-bottom:4px}.h1{font-size:22px}.seclab{margin:4px 4px 2px}.card{min-height:98px}.four .card{min-height:88px;padding-top:10px}.langsum{margin-top:8px;padding:5px 12px}
+.setbox{padding:4px 10px 6px;margin-bottom:5px}.setbox .lab{margin-bottom:0;font-size:13px}.lvnote{margin-top:2px;font-size:12px}#suTitle{margin-bottom:2px!important}.chip{padding:0 10px;font-size:14px}.setbox .chip{min-height:40px}
+.go{min-height:46px;font-size:19px}.nextwrap{height:50px;margin-top:6px}.lvbar{margin-bottom:3px}.phead{margin-bottom:3px}.prompt{min-height:56px;padding:3px 8px;margin-bottom:6px}.prompt .say{width:46px;height:46px}.prompt .pt{font-size:19px}
+.opts{gap:6px!important}.opt{min-height:84px}.opt.words-only{min-height:52px}.seq{margin-bottom:7px}.seq .opt{min-height:78px}.track{margin-bottom:7px;padding:5px}.ls{height:62px}.spic{margin-bottom:3px;height:54px!important}.spic svg{height:52px}.slots{margin-bottom:9px}.slot{height:50px}.tiles{gap:7px}.tile{height:48px;min-width:50px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="topnav">
+    <a class="ibtn ico" id="backBtn" href="https://dearkids.github.io/science.html" aria-label="Back" title="Back"><span class="em">⬅️</span></a>
+    <a class="ibtn ico" id="homeBtn" href="https://dearkids.github.io/" aria-label="Home" title="Home"><span class="em">🏠</span></a>
+    <span class="sp"></span>
+    <a class="ibtn dk" href="https://dearkids.github.io/"><span class="em">🌈</span><span class="tx">Dear Kids</span></a>
+    <button class="ibtn ico" id="soundBtn" type="button" aria-label="Sound on or off"><span class="em">🔊</span></button>
+  </nav>
+
+  <section id="s-home">
+    <h1 class="h1">🌈 Colors</h1>
+    <div class="seclab">📖 Learn</div>
+    <div class="grid">
+      <button class="card a5" data-go="prism"><span class="em">🔦</span><span class="tx">Prism</span><span class="sm">White light splits!</span></button>
+      <button class="card a3" data-go="rainbow"><span class="em">🌈</span><span class="tx">Rainbow</span><span class="sm">V I B G Y O R</span></button>
+      <button class="card a2" data-go="colors"><span class="em">🎨</span><span class="tx">All colors</span><span class="sm">12 colors</span></button>
+      <button class="card a4" data-go="why"><span class="em">🍅</span><span class="tx">Why red?</span><span class="sm">How we see colors</span></button>
+    </div>
+    <div class="seclab">🎮 Play</div>
+    <div class="grid four">
+      <button class="card a5" data-go="find"><span class="stars" data-st="find"></span><span class="em">👂</span><span class="tx">Find it!</span></button>
+      <button class="card a6" data-go="next"><span class="stars" data-st="next"></span><span class="em">❓</span><span class="tx">What's next?</span></button>
+      <button class="card a7" data-go="lineup"><span class="stars" data-st="lineup"></span><span class="em">🌈</span><span class="tx">Line up!</span></button>
+      <button class="card a2" data-go="spell"><span class="stars" data-st="spell"></span><span class="em">🔤</span><span class="tx">Spell it!</span></button>
+    </div>
+    <button class="langsum" data-go="langs"><span class="em">🌐</span><span><span class="t">Languages</span><br><span class="s" id="langSummary"></span></span><span style="margin-left:auto;font-size:20px">✏️</span></button>
+  </section>
+
+  <section id="s-langs" class="hidden">
+    <h2 class="h1">🌐 Languages</h2>
+    <p class="sub">Tap to turn a language on or off. English is always on.</p>
+    <div class="lgrid" id="lgrid"></div>
+    <button class="go" id="langsOk">✅ Done</button>
+  </section>
+
+  <section id="s-learn" class="hidden">
+    <div id="lnGrid"></div>
+    <div class="big" id="lnBig"></div>
+    <div class="ctrl">
+      <button class="pill" id="lnPrev" aria-label="Before">⬅️</button>
+      <button class="pill pri" id="lnAuto">▶️ Play all</button>
+      <button class="pill" id="lnNext" aria-label="Next">➡️</button>
+    </div>
+  </section>
+
+  <section id="s-prism" class="hidden">
+    <svg class="lab_" id="pz" viewBox="0 0 360 262" role="img" aria-label="A torch, a glass prism and a wall"></svg>
+    <div class="cap"><p id="pzCap"></p><button class="rnd" id="pzSay" aria-label="Say again">🔊</button></div>
+    <div class="vib" id="pzVib"></div>
+    <div class="ctrl"><button class="pill pri" id="pzGo"></button></div>
+  </section>
+
+  <section id="s-why" class="hidden">
+    <svg class="lab_" id="wy" viewBox="0 0 360 230" role="img" aria-label="Light bouncing from a thing to your eye"></svg>
+    <div class="things" id="wyT"></div>
+    <div class="cap"><p id="wyCap"></p><button class="rnd" id="wySay" aria-label="Say again">🔊</button></div>
+  </section>
+
+  <section id="s-setup" class="hidden">
+    <h2 class="h1" id="suTitle" style="margin-bottom:8px"></h2>
+    <div class="setbox" id="suTopicBox"><div class="lab">🎨 Play with</div><div class="rg" id="suTopic"></div></div>
+    <div class="setbox"><div class="lab">🌐 Language</div><div class="rg" id="suLang"></div></div>
+    <div class="setbox"><div class="lab">🎚️ Level</div><div class="rg" id="suLevel"></div><p class="lvnote" id="suNote"></p></div>
+    <div class="setbox" id="suCountBox"><div class="lab">❓ Questions</div><div class="rg" id="suCount"></div></div>
+    <button class="go" id="suGo">▶️ Start</button>
+  </section>
+
+  <section id="s-play" class="hidden">
+    <div class="lvbar" id="lvbar"></div>
+    <div class="phead"><div class="prog"><i id="prog"></i></div><div class="cnt" id="cnt"></div></div>
+    <div class="prompt"><button class="say" id="pSay" aria-label="Say again">🔊</button><div class="pt" id="pPt"></div><button class="eye" id="pEye" aria-label="Show or hide the word">👀</button></div>
+    <div id="stage"></div>
+    <div class="nextwrap"><button class="go hidden" id="nextBtn">Next ➡️</button></div>
+  </section>
+
+  <section id="s-done" class="hidden">
+    <div class="done">
+      <div class="em" id="dEm"></div><div class="starrow" id="dStars"></div>
+      <div class="score" id="dScore"></div><div class="sub" id="dMsg"></div>
+      <div class="ctrl"><button class="pill pri" id="againBtn">🔁 Play again</button><button class="pill" id="doneHome">🌈 Menu</button></div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[rnd(a.length)];
+const mod=(a,n)=>((a%n)+n)%n;
+
+/* ================= WORDS (edit here if a word needs correcting) =================
+   c = Violet Indigo Blue Green Yellow Orange Red (VIBGYOR order), then Pink Brown Black White Grey */
+const W={
+ en:{name:'English',tag:'English',speech:'en-IN',a:'A',c:'Violet Indigo Blue Green Yellow Orange Red Pink Brown Black White Grey'},
+ hi:{name:'हिन्दी',tag:'Hindi',speech:'hi-IN',a:'अ',c:'बैंगनी जामुनी नीला हरा पीला नारंगी लाल गुलाबी भूरा काला सफ़ेद स्लेटी'},
+ ta:{name:'தமிழ்',tag:'Tamil',speech:'ta-IN',a:'அ',c:'ஊதா கருநீலம் நீலம் பச்சை மஞ்சள் ஆரஞ்சு சிவப்பு இளஞ்சிவப்பு பழுப்பு கருப்பு வெள்ளை சாம்பல்'},
+ te:{name:'తెలుగు',tag:'Telugu',speech:'te-IN',a:'అ',c:'ఊదా ఇండిగో నీలం ఆకుపచ్చ పసుపు నారింజ ఎరుపు గులాబీ గోధుమ నలుపు తెలుపు బూడిద'},
+ kn:{name:'ಕನ್ನಡ',tag:'Kannada',speech:'kn-IN',a:'ಅ',c:'ನೇರಳೆ ಇಂಡಿಗೊ ನೀಲಿ ಹಸಿರು ಹಳದಿ ಕಿತ್ತಳೆ ಕೆಂಪು ಗುಲಾಬಿ ಕಂದು ಕಪ್ಪು ಬಿಳಿ ಬೂದು'},
+ ml:{name:'മലയാളം',tag:'Malayalam',speech:'ml-IN',a:'അ',c:'വയലറ്റ് ഇൻഡിഗോ നീല പച്ച മഞ്ഞ ഓറഞ്ച് ചുവപ്പ് പിങ്ക് തവിട്ട് കറുപ്പ് വെള്ള ചാരനിറം'},
+ /* Bengali follows the school word বেনীআসহকলা, where the 2nd color is নীল and the 3rd is আসমানি */
+ bn:{name:'বাংলা',tag:'Bengali',speech:'bn-IN',a:'অ',c:'বেগুনি নীল আসমানি সবুজ হলুদ কমলা লাল গোলাপি বাদামি কালো সাদা ধূসর'},
+ de:{name:'Deutsch',tag:'German',speech:'de-DE',a:'Ä',c:'Violett Indigo Blau Grün Gelb Orange Rot Rosa Braun Schwarz Weiß Grau'},
+ fr:{name:'Français',tag:'French',speech:'fr-FR',a:'É',c:'violet indigo bleu vert jaune orange rouge rose marron noir blanc gris'}
+};
+const KEYS=Object.keys(W),EXTRA=KEYS.slice(1);
+KEYS.forEach(k=>W[k].c=W[k].c.split(' '));
+
+const HEX=['#8f2be0','#33189c','#1e7bff','#1fa83a','#ffdd1a','#ff8a00','#e5231b','#ff8fc4','#8b5226','#1b1b1b','#ffffff','#9a9a9a'];
+const INK=['#fff','#fff','#fff','#fff','#2b1e08','#2b1e08','#fff','#2b1e08','#fff','#fff','#2b1e08','#2b1e08'];
+const THING=[['🍆','a brinjal'],['👖','dark jeans'],['📘','a blue book'],['🐸','a frog'],['🍌','a banana'],['🥕','a carrot'],['🍎','an apple'],['🐷','a piglet'],['🐻','a bear'],['🎩','a black hat'],['🥛','milk'],['🐘','an elephant']];
+/* these look or sound too close to be offered against each other when a color has to be picked by eye */
+const CLOSE=[[0,1,2],[6,7]];
+const near2=(a,b)=>a!==b&&CLOSE.some(g=>g.includes(a)&&g.includes(b));
+const blob=(i,s)=>`<svg class="sg" viewBox="0 0 100 100" width="${s}" height="${s}" aria-hidden="true"><path d="M50 5c17-3 23 9 34 17s13 21 8 34-7 26-22 34-31 5-44-3S5 66 6 49 17 21 27 13 40 7 50 5z" fill="${HEX[i]}" stroke="rgba(50,35,0,.45)" stroke-width="3"/><path d="M27 32q6-11 17-13" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".55"/></svg>`;
+const SET=n=>({n,word:(k,i)=>W[k].c[i],pic:blob,c:i=>HEX[i],ci:i=>INK[i]});
+/* r = the 7 rainbow colors, a = all 12 */
+const SETS={r:SET(7),a:SET(12)};
+
+/* ================= STATE ================= */
+const STORE='dk_colors_v1';
+let S={sound:true,langs:EXTRA.slice(),langsChosen:false,topic:'r',glang:'en',level:'easy',count:10,showWord:false,best:{}};
+let had=false;
+try{const s=JSON.parse(localStorage.getItem(STORE)||'null');if(s){S=Object.assign(S,s);had=true}}catch(e){}
+/* first visit: start from the languages already picked in the Calendar or Numbers app */
+if(!had)for(const key of ['dk_calendar_v1','numbers-app-v1'])try{const n=JSON.parse(localStorage.getItem(key)||'null');if(n&&n.langsChosen&&Array.isArray(n.langs)){S.langs=n.langs;S.langsChosen=true;break}}catch(e){}
+S.langs=EXTRA.filter(k=>(Array.isArray(S.langs)?S.langs:EXTRA).includes(k));
+const active=()=>['en',...S.langs];
+function fixLang(){if(S.glang!=='mix'&&!active().includes(S.glang))S.glang='en';if(S.glang==='mix'&&active().length<2)S.glang='en'}
+fixLang();
+function save(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
+
+/* ================= SOUND ================= */
+let voices=[];function loadVoices(){try{voices=speechSynthesis.getVoices()}catch(e){}}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+const voiceFor=k=>{const L=W[k].speech.toLowerCase(),f=v=>v.lang.replace('_','-').toLowerCase();return voices.find(v=>f(v)===L)||voices.find(v=>f(v).split('-')[0]===k)};
+const canHear=k=>S.sound&&!!voiceFor(k);
+const warned={};let tok=0;
+/* parts: [[text,lang],...] spoken one after another. cb(i) runs as each part starts. */
+function say(parts,onend,cb){
+  const my=++tok;try{speechSynthesis.cancel()}catch(e){}
+  let i=-1;
+  const step=()=>{if(my!==tok)return;i++;if(i>=parts.length){onend&&onend();return}
+    cb&&cb(i);const [t,k]=parts[i];const v=voiceFor(k);
+    if(!S.sound||!v){
+      if(S.sound&&voices.length&&!warned[k]){warned[k]=1;msg(`No ${W[k].tag} voice on this phone. You can add one in the phone's text-to-speech settings.`)}
+      setTimeout(step,900);return}
+    let d=false;const fin=()=>{if(!d){d=true;clearTimeout(tm);setTimeout(step,120)}};
+    const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.85;u.onend=fin;u.onerror=fin;
+    const tm=setTimeout(fin,2500+t.length*130);
+    try{speechSynthesis.speak(u)}catch(e){fin()}};
+  step();
+}
+function hush(){tok++;try{speechSynthesis.cancel()}catch(e){}}
+let AC=null;
+function tone(seq){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime;seq.forEach(([f,d,s])=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,t+s);g.gain.exponentialRampToValueAtTime(.16,t+s+.02);g.gain.exponentialRampToValueAtTime(.0001,t+s+d);o.connect(g);g.connect(AC.destination);o.start(t+s);o.stop(t+s+d+.05)})}catch(e){}}
+const ok=()=>tone([[660,.18,0],[880,.18,.12],[1175,.3,.24]]),no=()=>tone([[240,.25,0],[200,.3,.15]]);
+function pop(em){const t=$('toast');t.textContent=em;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),650)}
+function msg(t){const e=document.createElement('div');e.className='msg';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),3500)}
+
+/* ================= SCREENS ================= */
+const SC=['home','langs','learn','prism','why','setup','play','done'];
+let cur='home',auto=false;
+function stopAll(){hush();auto=false;$('lnAuto').textContent='▶️ Play all'}
+function draw(n){stopAll();SC.forEach(x=>$('s-'+x).classList.toggle('hidden',x!==n));cur=n;scrollTo(0,0);if(n==='home')home()}
+/* the phone's own back button also returns to the Colors menu */
+function show(n){
+  if(n==='home'&&cur!=='home'){if(history.state&&history.state.in){history.back();return}}
+  else if(cur==='home'&&n!=='home'){try{history.pushState({in:1},'')}catch(e){}}
+  draw(n)}
+addEventListener('popstate',()=>{if(cur!=='home')draw('home')});
+if(history.state&&history.state.in)try{history.replaceState(null,'')}catch(e){}
+['backBtn','homeBtn'].forEach(id=>$(id).addEventListener('click',e=>{if(cur!=='home'){e.preventDefault();show('home')}}));
+const sndIcon=()=>$('soundBtn').firstChild.textContent=S.sound?'🔊':'🔇';
+$('soundBtn').onclick=()=>{S.sound=!S.sound;if(!S.sound)hush();save();sndIcon()};sndIcon();
+function home(){
+  $('langSummary').textContent=active().map(k=>W[k].name).join(' · ');
+  document.querySelectorAll('[data-st]').forEach(e=>e.textContent='⭐'.repeat(S.best[e.dataset.st]||0));
+}
+let after=null;
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
+  const g=b.dataset.go;
+  if(g!=='langs'&&!S.langsChosen){after=g;open_('langs')}else{after=null;open_(g)}});
+function open_(g){
+  if(g==='langs'){show('langs');langs()}
+  else if(g==='rainbow'){show('learn');learn('r')}
+  else if(g==='colors'){show('learn');learn('a')}
+  else if(g==='prism'){show('prism');prism()}
+  else if(g==='why'){show('why');why(0)}
+  else{G.mode=g;show('setup');setup()}
+}
+
+/* languages */
+function langs(){
+  $('lgrid').innerHTML=KEYS.map(k=>`<button class="ltile${active().includes(k)?' on':''}" data-k="${k}" aria-pressed="${active().includes(k)}"><span class="ch" style="color:var(--${k})">${W[k].a}</span><span class="nm">${W[k].name}</span>${k==='en'?'':`<span class="tg">${W[k].tag}</span>`}</button>`).join('');
+  $('lgrid').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='en')return;
+    const on=S.langs.includes(k);S.langs=EXTRA.filter(x=>x===k?!on:S.langs.includes(x));fixLang();save();langs();if(!on)say([[W[k].c[6],k]])});
+}
+$('langsOk').onclick=()=>{S.langsChosen=true;save();if(after){const g=after;after=null;open_(g)}else show('home')};
+
+/* word buttons in the chosen languages */
+function wordsHTML(f,labels){
+  const ks=S.langs;if(!ks.length)return '';
+  return `<div class="words${ks.length<3?' one':ks.length>6?' many':''}">`+ks.map(k=>{const t=f(k);const h=t.replace(/(\d) /g,'$1\u00a0');return `<button class="w${[...t].length>12?' long':''}" style="--lc:var(--${k})" data-k="${k}"><span class="t">${h}${labels?`<small>${labels(k)}</small>`:''}</span><span class="sp">🔊</span></button>`}).join('')+'</div>'}
+function bindWords(root,f){root.querySelectorAll('.w').forEach(b=>b.onclick=()=>{stopAuto();say([[f(b.dataset.k),b.dataset.k]])})}
+/* shrink long words so each stays on one line in its box */
+function fitWords(root){root.querySelectorAll('.words.many .w').forEach(b=>{const n=b.querySelector('.t');let z=parseFloat(getComputedStyle(n).fontSize);while(n.scrollWidth>n.clientWidth&&z>11)n.style.fontSize=(--z)+'px'})}
+function hi(root,k){root.querySelectorAll('.w').forEach(b=>b.classList.toggle('now',b.dataset.k===k))}
+
+/* ================= LEARN: rainbow and all colors ================= */
+let L={t:'r',i:0};
+const vib=()=>[...'VIBGYOR'].map((c,i)=>`<button data-i="${i}" style="--c:${HEX[i]};--ci:${INK[i]}" aria-label="${W.en.c[i]}">${c}</button>`).join('');
+function learn(t){L={t,i:0};
+  $('lnGrid').innerHTML=t==='r'
+    /* a real rainbow has red outside and violet inside */
+    ?`<svg class="bow pick" viewBox="0 0 320 152" aria-hidden="true">${HEX.slice(0,7).map((c,i)=>{const R=58+i*14;return `<path data-i="${i}" d="M${160-R} 148A${R} ${R} 0 0 1 ${160+R} 148" fill="none" stroke="${c}" stroke-width="14"/>`}).join('')}<text x="160" y="140" font-size="44" text-anchor="middle">⛅</text></svg><div class="vib">${vib()}</div>`
+    :`<div class="months">${W.en.c.map((m,i)=>`<button class="mon sw" data-i="${i}" style="--c:${HEX[i]};--ci:${INK[i]}" aria-label="${m}"><span class="n">${m}</span></button>`).join('')}</div>`;
+  $('lnGrid').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{stopAuto();L.i=+b.dataset.i;card(true)});
+  card(false);
+}
+function card(talk,onend){
+  const s=SETS[L.t],i=L.i,en=s.word('en',i),B=$('lnBig');
+  $('lnGrid').querySelectorAll('[data-i]').forEach(b=>b.classList.toggle('sel',+b.dataset.i===i));
+  B.style.setProperty('--c',s.c(i));
+  B.innerHTML=`<div class="top"><span class="pic">${s.pic(i,58)}</span><div><div class="nm">${en}</div><div class="inf">${L.t==='r'?`Color ${i+1} of 7 · ${THING[i][0]}`:`Like ${THING[i][1]} ${THING[i][0]}`}</div></div><button class="rnd" aria-label="Say in all languages">🔊</button></div>${wordsHTML(k=>s.word(k,i))}`;
+  bindWords(B,k=>s.word(k,i));fitWords(B);
+  const all=e=>{const ks=active();say(ks.map(k=>[s.word(k,i),k]),()=>{hi(B,null);e&&e()},n=>hi(B,ks[n]))};
+  B.querySelector('.rnd').onclick=()=>{stopAuto();all()};
+  if(talk)all(onend);
+}
+function stopAuto(){if(auto){auto=false;hush();$('lnAuto').textContent='▶️ Play all'}}
+const move=d=>{stopAuto();L.i=mod(L.i+d,SETS[L.t].n);card(true)};
+$('lnPrev').onclick=()=>move(-1);$('lnNext').onclick=()=>move(1);
+$('lnAuto').onclick=()=>{
+  if(auto){stopAuto();return}
+  auto=true;$('lnAuto').textContent='⏹️ Stop';L.i=0;let n=0;
+  const step=()=>{if(!auto||cur!=='learn')return;if(n>=SETS[L.t].n){stopAuto();return}
+    L.i=n++;card(true,()=>setTimeout(step,350))};step()};
+
+/* ================= PRISM: white light in, seven colors out ================= */
+const P={in:false,say:null};
+function capt(id,t,parts){$(id+'Cap').textContent=t;P.say=parts||[[t,'en']];say(P.say)}
+$('pzSay').onclick=$('wySay').onclick=()=>P.say&&say(P.say);
+function prism(){
+  P.in=false;const X=192,dx=1.25,Y0=103,dy=2;
+  /* out of the prism: red on top (bends the least), violet at the bottom (bends the most) */
+  const bands=[6,5,4,3,2,1,0].map((c,j)=>{const a=Y0+j*dy,b=a+dy,xa=X+j*dx,xb=xa+dx,y=112+j*18;return `<path class="band" data-i="${c}" style="transition-delay:${j*.13}s" d="M${xa} ${a}L335 ${y}V${y+18}L${xb} ${b}z" fill="${c===1?'#4a2fd0':HEX[c]}"/>`}).join('');
+  $('pz').innerHTML=`<rect x="335" y="14" width="16" height="234" rx="4" fill="#e9e6da"/>
+   <path class="beam thru" d="M135 104L335 33V44L135 112z" fill="#fff"/><path class="beam" d="M34 141L136 103V112L34 150z" fill="#fff"/>
+   <path class="inn" d="M135 103L193 102L201 118L133 112z" fill="#fff" opacity=".7"/>${bands}
+   <g id="prism"><path d="M165 54L227 162H103z" fill="#9fd8ff" fill-opacity=".35" stroke="#d7f0ff" stroke-width="4" stroke-linejoin="round"/><path d="M165 70L148 100" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/></g>
+   <g transform="translate(32 146) rotate(-20)"><rect x="-34" y="-9" width="30" height="18" rx="4" fill="#ff8a3d"/><path d="M-6-9L8-15V15L-6 9z" fill="#ffc93c"/></g>`;
+  $('pzVib').innerHTML=vib();
+  const tap=e=>{if(!P.in)return;const i=+e.currentTarget.dataset.i;one(i);
+    const extra=i===0?' Violet bends the most!':i===6?' Red bends the least!':'';capt('pz',`${W.en.c[i]}!${extra}`)}; /* English only here: the other languages are on the Rainbow screen, where each word is shown */
+  document.querySelectorAll('#pz .band,#pzVib button').forEach(b=>b.onclick=tap);
+  $('prism').onclick=flip;put();
+  capt('pz','White light shines on the wall. It looks plain white.');
+}
+function one(i){$('pz').classList.toggle('one',i>=0);document.querySelectorAll('#pz .band,#pzVib button').forEach(b=>b.classList.toggle('sel',+b.dataset.i===i))}
+function put(){
+  $('prism').style.transform=P.in?'none':'translateY(94px)';one(-1);
+  $('pz').classList.toggle('split',P.in);$('pzVib').style.visibility=P.in?'visible':'hidden';
+  $('pzGo').textContent=P.in?'↩️ Take the prism out':'🔺 Put the prism in the light'}
+function flip(){P.in=!P.in;put();
+  if(P.in){tone([392,440,494,523,587,659,784].map((f,i)=>[f,.25,.5+i*.13]));capt('pz','The glass prism bends the light, and 7 colors come out! They were hiding in the white light.')}
+  else capt('pz','No prism: all 7 colors mix together again, and we see white.')}
+$('pzGo').onclick=flip;
+
+/* ================= WHY: things soak up some colors and bounce the others ================= */
+const WHY=[
+ ['🍅','Tomato',[6],'The tomato soaks up the other colors. Red light bounces to your eyes, so we see red!'],
+ ['🍃','Leaf',[3],'The leaf soaks up most colors. Green light bounces to your eyes, so we see green!'],
+ ['📘','Blue book',[2],'The book soaks up most colors. Blue light bounces to your eyes, so we see blue!'],
+ ['⛄','Snow',[0,1,2,3,4,5,6],'Snow bounces all the colors. All 7 together look white!'],
+ ['🖤','Black heart',[],'The black heart soaks up all the colors. Almost no light bounces, so we see black!']];
+function why(n){
+  const [em,nm,out,t]=WHY[n],c=i=>i===1?'#5a3ff0':HEX[i];
+  $('wyT').innerHTML=WHY.map((w,i)=>`<button class="${i===n?'on':''}" data-n="${i}" aria-label="${w[1]}">${w[0]}</button>`).join('');
+  $('wyT').querySelectorAll('button').forEach(b=>b.onclick=()=>why(+b.dataset.n));
+  $('wy').innerHTML=`<ellipse cx="180" cy="196" rx="72" ry="14" fill="#33365f"/>${n===4?'<circle cx="180" cy="160" r="46" fill="#fff" opacity=".22"/>':''}
+   ${[0,1,2,3,4,5,6].map(i=>`<path class="ray" d="M${62+i*6} ${72-i*6}L${142+i*5} ${152-i*5}" stroke="${c(i)}" stroke-width="5" fill="none"/>`).join('')}
+   ${out.map((i,j)=>{const o=out.length>1?i-3:0,w=out.length>1?5:12;return `<path class="ray b" d="M${212+o*4} ${134+o*4}L${290+o*4} ${68+o*5}" stroke="${c(i)}" stroke-width="${w}" fill="none"/>`}).join('')}
+   <text x="46" y="58" font-size="54" text-anchor="middle">☀️</text><text x="180" y="190" font-size="74" text-anchor="middle">${em}</text><text x="318" y="62" font-size="50" text-anchor="middle">👁️</text>`;
+  capt('wy',t);
+}
+
+/* ================= GAMES ================= */
+const G={mode:'find'};
+const TITLE={find:'👂 Find it!',next:"❓ What's next?",lineup:'🌈 Line up!',spell:'🔤 Spell it!'};
+const LV=[['easy','🙂 Easy'],['medium','😎 Medium'],['hard','🦁 Hard']];
+const NOTE={
+ find:{easy:'3 colors to choose from. The word is shown.',medium:'4 colors, no words. Listen!',hard:'6 words, no colors to help you.'},
+ next:{easy:'What comes after? 3 colors.',medium:'Before or after? 4 colors.',hard:'Before, after or in between. Words only.'},
+ lineup:{easy:'Short lines. Faint colors help you.',medium:'Longer lines, fewer already there.',hard:'Long lines, words only. Some go backwards!'},
+ spell:{easy:'Listen! Half the letters are already there.',medium:'Only a few letters are there. No peeking!',hard:'Spell the whole word. No peeking!'}};
+function chips(id,opts,val,set){$(id).innerHTML=opts.map(([v,l])=>`<button class="chip${v===val?' on':''}" data-v="${v}">${l}</button>`).join('');
+  $(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{set(b.dataset.v);save();setup()})}
+function setup(){
+  $('suTitle').textContent=TITLE[G.mode];
+  chips('suTopic',[['r','🌈 Rainbow 7'],['a','🎨 All 12']],S.topic,v=>S.topic=v);
+  chips('suLang',active().map(k=>[k,W[k].name]).concat(active().length>1?[['mix','🎲 Mix']]:[]),S.glang,v=>S.glang=v);
+  chips('suLevel',LV,S.level,v=>S.level=v);$('suNote').textContent=NOTE[G.mode][S.level];
+  $('suTopicBox').classList.toggle('hidden',G.mode==='next'||G.mode==='lineup');
+  chips('suCount',[[10,'10'],[20,'20'],[30,'30']],S.count,v=>S.count=+v);
+}
+$('suGo').onclick=start;
+function start(){
+  const n=S.count,t=G.mode==='next'||G.mode==='lineup'?'r':S.topic;G.i=0;G.score=0;G.miss=0;G.deck=[];
+  let bag=[],last=-1;const lb=[];
+  /* on Easy "What's next?" only asks what comes after, so the first color is never the answer */
+  const ids=[...Array(SETS[t].n).keys()].filter(i=>i||G.mode!=='next'||S.level!=='easy');
+  for(let i=0;i<n;i++){
+    if(!bag.length){bag=shuffle(ids);if(bag[bag.length-1]===last)bag.reverse()}
+    if(!lb.length)lb.push(...shuffle(active()));
+    last=bag.pop();G.deck.push({t,a:last,k:S.glang==='mix'?lb.pop():S.glang});
+  }
+  show('play');
+  $('lvbar').innerHTML=LV.map(([v,l])=>`<button class="${v===S.level?'on':''}" data-v="${v}">${l}</button>`).join('');
+  $('lvbar').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.v!==S.level){S.level=b.dataset.v;save();hush();start()}});
+  round();
+}
+const cls=t=>[...t].length>10?' long':'';
+/* shrink a word until it fits its button on one line */
+function fit(){$('stage').querySelectorAll('.opt').forEach(b=>{const n=b.querySelector('.nm');if(!n)return;let z=parseFloat(getComputedStyle(n).fontSize);while(n.offsetWidth>b.clientWidth-6&&z>10)n.style.fontSize=(--z)+'px'})}
+document.fonts&&document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>{if(cur==='play')fit()});
+/* color + word button. Hard shows words only; o.bare shows the color only.
+   Words are always in plain dark ink, so the word's own color never gives a wrong clue. */
+function opt(q,i,o={}){const s=SETS[q.t],t=s.word(q.k,i),plain=S.level==='hard'&&!o.pic;
+  return `<${o.tag||'button'} class="opt${plain?' words-only':''}" data-i="${i}" style="--c:${plain?'var(--line)':s.c(i)}"${o.bare?` aria-label="color"`:''}>${plain?'':s.pic(i,o.size||(o.bare?70:52))}${o.bare?'':`<span class="nm${cls(t)}">${t}</span>`}${S.level==='easy'&&q.k!=='en'?`<small>${s.word('en',i)}</small>`:''}</${o.tag||'button'}>`}
+function others(q,n,not,eye){const N=SETS[q.t].n,out=[];
+  for(const i of shuffle([...Array(N).keys()].filter(i=>!not.includes(i)))){if(out.length<n&&!(eye&&[q.a,...out].some(x=>near2(x,i))))out.push(i)}
+  return out}
+function progress(p){$('prog').style.width=(p/G.deck.length*100)+'%';$('cnt').textContent=Math.min(G.i+1,G.deck.length)+'/'+G.deck.length}
+function round(){
+  if(G.i>=G.deck.length){const r=G.score/G.deck.length;return finish(r>=.9?3:r>=.6?2:1,`${G.score} / ${G.deck.length}`)}
+  clearTimeout(peek);const q=G.q=G.deck[G.i];q.miss=0;q.done=false;progress(G.i);$('nextBtn').classList.add('hidden');$('pEye').classList.add('hidden');$('pPt').classList.remove('hid');
+  ({find:rFind,next:rNext,lineup:rLine,spell:rSpell})[G.mode](q);fit();
+}
+function ask(html,parts){$('pPt').innerHTML=html;G.say=parts;say(parts)}
+$('pSay').onclick=()=>G.say&&say(G.say);
+let peek=0;
+$('pEye').onclick=()=>{const p=$('pPt');clearTimeout(peek);p.classList.toggle('hid');
+  if(G.mode==='spell'&&!G.q.done&&!p.classList.contains('hid')){const q=G.q;peek=setTimeout(()=>{if(G.q===q&&!q.done)p.classList.add('hid')},2000)}};
+$('nextBtn').onclick=()=>{hush();G.i++;round()};
+function solved(q,line){q.done=true;if(!q.miss)G.score++;ok();pop(q.miss?'👍':'🌟');progress(G.i+1);$('pPt').classList.remove('hid');$('nextBtn').classList.remove('hidden');say(line)}
+/* say the word in the game language, and in English too when that is a different one */
+const both=(q,i)=>{const s=SETS[q.t];return q.k==='en'?[[s.word('en',i),'en']]:[[s.word(q.k,i),q.k],[s.word('en',i),'en']]};
+function choices(q,ids,right,cols,o={}){
+  const box=document.createElement('div');box.className='opts';box.style.gridTemplateColumns=`repeat(${cols},1fr)`;
+  box.innerHTML=shuffle(ids).map(i=>opt(q,i,o)).join('');$('stage').appendChild(box);
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(q.done)return;const i=+b.dataset.i;
+    if(i===right){box.querySelectorAll('.opt').forEach(x=>x.classList.remove('blink'));b.classList.add('ok');
+      const h=$('stage').querySelector('.opt.q');if(h)h.outerHTML=opt(q,i,{tag:'div',size:40}).replace('class="opt','class="opt ok');
+      if(!b.querySelector('.sg'))b.insertAdjacentHTML('afterbegin',SETS[q.t].pic(i,26));
+      if(o.bare)b.insertAdjacentHTML('beforeend',`<span class="nm">${SETS[q.t].word(q.k,i)}</span>`);
+      fit();solved(q,both(q,i))}
+    else{q.miss++;no();b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');say(both(q,i));
+      if(q.miss>=2)box.querySelector(`[data-i="${right}"]`).classList.add('blink')}});
+}
+function rFind(q){
+  $('stage').innerHTML='';const l=S.level,w=SETS[q.t].word(q.k,q.a),hear=canHear(q.k);
+  /* Hard: hear the word and find it, or see something and find its color word (always, if there is no voice) */
+  const see=l==='hard'&&(!hear||G.i%2===1),n=l==='easy'?2:l==='medium'?3:5;
+  if(see)$('stage').innerHTML=`<div class="spic" style="gap:14px;height:64px">${blob(q.a,60)}${q.a>1?`<span style="font-size:50px;line-height:1">${THING[q.a][0]}</span>`:''}</div>`;
+  const ids=[q.a,...others(q,n,[q.a],l!=='hard'||see)];
+  if(see)others(q,99,ids).filter(i=>!near2(i,q.a)).slice(0,6-ids.length).forEach(i=>ids.push(i));
+  choices(q,ids,q.a,n===2?3:2,{bare:l==='medium'});
+  /* no peeking on Medium and Hard. The word shows on Medium only if this phone cannot say it */
+  $('pPt').classList.toggle('hid',l==='medium'&&hear||l==='hard');
+  if(see)return ask('<small>Look and find the word</small><i>What color is it?</i><b>'+w+'</b>',[['What color is it?','en']]);
+  ask(`<small>Listen and find</small><i>👂 Listen!</i><b>${w}</b>`,q.k==='en'?[['Find '+w,'en']]:[[w,q.k]]);
+}
+function rNext(q){
+  const s=SETS[q.t],N=s.n,can=['after','before','mid'].filter(x=>(x==='before'||q.a>0)&&(x==='after'||q.a<N-1)),kind=S.level==='easy'?'after':pick(can.filter(x=>S.level==='hard'||x!=='mid'));
+  const p=q.a-1,x=q.a+1,lead=S.level==='easy'&&p>0&&rnd(2),Q='<div class="opt q">?</div>',c=i=>opt(q,i,{tag:'div',size:40});
+  $('stage').innerHTML=`<div class="seq">${kind==='after'?(lead?c(p-1):'')+c(p)+Q:kind==='before'?Q+c(x):c(p)+Q+c(x)}</div>`;
+  const shown=kind==='after'?[p]:kind==='before'?[x]:[p,x],n=S.level==='easy'?2:3;
+  choices(q,[q.a,...others(q,n,[q.a,...shown,...(lead?[p-1]:[])])],q.a,n===2?3:2);
+  const t=kind==='after'?'What comes after':kind==='before'?'What comes before':'What comes between';
+  const parts=[[t,'en']];shown.forEach((i,j)=>{if(j)parts.push(['and','en']);parts.push([s.word(q.k,i),q.k])});
+  ask(`<small>${t}</small>${shown.map(i=>s.word(q.k,i)).join(' · ')}?`,parts);
+}
+/* line up: a random stretch, a full set with gaps, or (Hard) going backwards */
+function rLine(q){
+  const s=SETS[q.t],N=s.n,l=S.level,full=G.i%5===(l==='easy'?4:3)||(l==='hard'&&G.i%5===1),back=l==='hard'&&G.i%2===0;
+  let ids,missing;
+  if(full){ids=[...Array(N).keys()];missing={easy:3,medium:4,hard:6}[l]}
+  else{const n={easy:3+rnd(2),medium:4+rnd(2),hard:5+rnd(2)}[l];
+    const st=rnd(N-n+1);ids=[...Array(n)].map((_,i)=>st+i);missing=n-({easy:Math.floor(n/2),medium:1,hard:rnd(2)}[l])}
+  if(back)ids.reverse();
+  const open=new Set(shuffle([...ids.keys()]).slice(0,missing));
+  q.sl=ids.map((i,j)=>({i,open:open.has(j)}));q.bad=0;
+  const need=q.sl.filter(x=>x.open).map(x=>x.i),dec=others(q,Math.min({easy:1,medium:2,hard:2}[l],6-need.length),ids),cards=shuffle(need.concat(dec));
+  const cols=ids.length>7?6:ids.length;
+  $('stage').innerHTML=`<div class="track${ids.length>7?' two':''}" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${q.sl.map((x,j)=>`<div class="ls ${x.open?(l==='easy'?'ghost':''):'given'}" data-j="${j}" style="--c:${x.open&&l!=='easy'?'#fff8e8':s.c(x.i)};--ci:${s.ci(x.i)}"><span class="k">${x.open?(l==='hard'?'?':x.i+1):W.en.c[x.i][0]}</span></div>`).join('')}</div>
+   <div class="opts pool" style="grid-template-columns:repeat(${cards.length===4||cards.length===2?2:3},minmax(0,1fr))">${cards.map(i=>opt(q,i,{size:34})).join('')}</div>`;
+  $('stage').querySelectorAll('.pool .opt').forEach(b=>b.onclick=()=>lineTap(q,b));
+  const a=s.word(q.k,ids[0]),z=s.word(q.k,ids[ids.length-1]);
+  ask(`<small>${full?'Fill the gaps':back?'Line up backwards':'Line up'}</small><span style="font-size:18px">${a} ➡️ ${z}</span>`,[[full?'Fill the gaps, from':back?'Go backwards, from':'Line up from','en'],[a,q.k],['to','en'],[z,q.k]]);
+  mark(q);
+}
+const slot=q=>q.sl.findIndex(x=>x.open);
+function mark(q){const a=slot(q);$('stage').querySelectorAll('.ls').forEach(e=>e.classList.toggle('next',+e.dataset.j===a))}
+function lineTap(q,b){
+  if(q.done||b.classList.contains('gone'))return;const a=slot(q),i=+b.dataset.i,s=SETS[q.t];
+  if(i===q.sl[a].i){
+    q.sl[a].open=false;q.bad=0;b.classList.remove('blink');b.classList.add('gone');
+    const e=$('stage').querySelector(`.ls[data-j="${a}"]`);e.className='ls done';e.style.setProperty('--c',s.c(i));e.innerHTML=`<span class="k">${W.en.c[i][0]}</span>`;
+    mark(q);if(slot(q)<0){solved(q,q.sl.map(x=>[s.word(q.k,x.i),q.k]))}else{tone([[880,.15,0]]);say([[s.word(q.k,i),q.k]])}
+  }else{q.miss++;q.bad++;no();b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');say(both(q,i));
+    if(q.bad>=2)$('stage').querySelector(`.pool [data-i="${q.sl[a].i}"]`).classList.add('blink')}
+}
+/* spell it: same rules as the Numbers app. Easy = half the letters given, Medium = a quarter, Hard = none.
+   Tiles = the letters needed + a few related ones + exactly one that is in none of these words. */
+const BASE={hi:0x900,ta:0xB80,te:0xC00,kn:0xC80,ml:0xD00,bn:0x980};
+const LETTERS={hi:'क ख ग घ ज झ ट ठ ढ ण फ भ म ल व श ष ई ऊ ए ऐ ओ औ ऋ',ta:'க ச ஞ ட ண ப ம ய ல வ ழ ள ஜ ஷ ஸ ஹ அ இ ஈ உ ஊ எ ஐ ஓ ஔ',te:'క ఖ గ ఘ చ జ ట డ ణ త థ ద ధ న ప ఫ బ భ మ య ర ల వ శ ష స హ అ ఆ ఇ ఈ ఉ ఊ ఎ ఏ ఐ ఒ ఓ',kn:'ಕ ಖ ಗ ಘ ಚ ಜ ಟ ಡ ಣ ತ ದ ಧ ನ ಪ ಫ ಬ ಭ ಮ ಯ ರ ಲ ವ ಶ ಷ ಸ ಹ ಳ ಅ ಆ ಇ ಈ ಉ ಊ ಎ ಏ ಐ ಒ ಓ',ml:'ക ഖ ഗ ഘ ച ജ ട ഡ ണ ത ദ ധ ന പ ഫ ബ ഭ മ യ ര ല വ ശ ഷ സ ഹ ള ഴ റ അ ആ ഇ ഈ ഉ ഊ എ ഏ ഐ ഒ ഓ',bn:'ক খ গ ঘ চ জ ঝ ট ঠ ড ঢ ণ থ দ ধ ন প ফ ব ভ ম য র ল শ স হ অ আ ই ঈ উ ঊ ঋ এ ঐ ও ঔ'};
+['en','de','fr'].forEach(k=>LETTERS[k]=[...'abcdefghijklmnopqrstuvwxyz'].join(' '));
+const ALIKE={ü:'u',ß:'sB',G:'C',P:'B',R:'P',I:'L',Y:'V',W:'M',a:'eä',e:'éi',é:'eè',i:'e',o:'uö',u:'oûü',û:'uù',ä:'ae',n:'m',m:'n',t:'d',d:'tb',b:'d',v:'w',w:'v',s:'z',f:'v',r:'l',l:'r',y:'i',J:'G',M:'N',D:'B',S:'Z',F:'E',O:'Q',N:'M',A:'E',T:'F'};
+const at_=(c,k)=>c.codePointAt(0)-BASE[k];
+const isMark=(c,k)=>{const o=at_(c,k);return o>=0&&o<128&&(o<=3||o===0x3C||(o>=0x3E&&o<=0x4D)||(o>=0x55&&o<=0x57)||o===0x62||o===0x63)};
+const isCons=(c,k)=>{const o=at_(c,k);return (o>=0x15&&o<=0x39)||(o>=0x58&&o<=0x5F)};
+/* cut a word into written letters: कि, ஞா, ക്ക stay whole (Tamil keeps ங் and க apart, as children learn them) */
+function letters(w,k){
+  if(!BASE[k])return [...w];
+  const out=[],vir=String.fromCodePoint(BASE[k]+0x4D);
+  for(const c of w){const p=out[out.length-1];if(p&&(isMark(c,k)||(k!=='ta'&&p.endsWith(vir)&&isCons(c,k))))out[out.length-1]+=c;else out.push(c)}
+  return out}
+function alike(g,k){
+  if(!BASE[k])return [...(ALIKE[g]||'')].filter(c=>k!=='en'||c<'\u0080');
+  const b=[...g][0];if(!isCons(b,k)||[...g].filter(c=>isCons(c,k)).length>1)return [];
+  const O={ta:[0x3E,0x3F,0x40,0x41,0x42,0x46,0x47,0x4D],hi:[0x3E,0x3F,0x40,0x41,0x47,0x4B],bn:[0x3E,0x3F,0x40,0x41,0x47,0x4B]}[k]||[0x3E,0x3F,0x40,0x41,0x46,0x47,0x4B];
+  return ['',...O.map(o=>String.fromCodePoint(BASE[k]+o))].map(v=>b+v)}
+function rSpell(q){
+  const s=SETS[q.t],w=s.word(q.k,q.a),u=letters(w,q.k),n=u.length,l=S.level,inW=new Set(u);
+  const given=new Set(shuffle([...u.keys()]).slice(0,Math.min(Math.floor(n*{easy:.5,medium:.25,hard:0}[l]),n-1)));
+  q.sl=u.map((c,i)=>({c,open:!given.has(i)}));q.bad=0;
+  const need=q.sl.filter(x=>x.open).map(x=>x.c),all=[...Array(s.n).keys()].map(i=>s.word(q.k,i));
+  const near=shuffle([...new Set(need.flatMap(c=>alike(c,q.k)))].filter(c=>!inW.has(c)));
+  const kin=shuffle([...new Set(all.flatMap(x=>letters(x,q.k)))].filter(c=>!inW.has(c)&&!near.includes(c)&&[...c].length<4));
+  const extra=l==='easy'?2:3,rel=near.slice(0,extra-1);rel.push(...kin.slice(0,extra-rel.length));
+  const seen=new Set(all.join('').toLowerCase());
+  const odd=pick(LETTERS[q.k].split(' ').filter(c=>!seen.has(c)&&!rel.includes(c)));
+  q.tiles={need,rel,odd};
+  $('stage').innerHTML=`<div class="spic">${s.pic(q.a,60)}</div><div class="slots" id="slots"></div><div class="tiles">${shuffle([...need,...rel,odd]).map(c=>`<button class="tile">${c}</button>`).join('')}</div>`;
+  $('stage').querySelectorAll('.tile').forEach(b=>b.onclick=()=>spellTap(q,b));
+  slots(q);
+  /* the answer is never on show: listen, or on Easy only tap the eyes for a 2-second peek.
+     With no voice, Medium and Hard show its place in the rainbow as a clue */
+  $('pEye').classList.toggle('hidden',l!=='easy');$('pPt').classList.add('hid');
+  const clue=canHear(q.k)?'👂 Listen!':l==='easy'?'Tap 👀 to peek':q.a<7?`Rainbow color ${q.a+1} of 7`:'What color is it?';
+  ask(`<small>Spell it${q.k==='en'?'':' · '+s.word('en',q.a)}</small><i>${clue}</i><b>${w}</b>`,q.k==='en'?[['Spell '+w,'en']]:[[w,q.k]]);
+}
+function slots(q,j=-1){const a=slot(q);
+  $('slots').innerHTML=q.sl.map((x,i)=>`<div class="slot${x.open?' empty'+(i===a?' act':''):i===j?' fill':''}"><span>${x.open?'':x.c}</span></div>`).join('');
+  document.querySelectorAll('#slots .slot').forEach(b=>{const e=b.firstChild;let z=28;while(e.offsetWidth>b.clientWidth-1&&z>11)e.style.fontSize=(--z)+'px'})}
+function spellTap(q,b){
+  if(q.done||b.classList.contains('used'))return;const a=slot(q),c=b.textContent,s=SETS[q.t];
+  if(c===q.sl[a].c){q.sl[a].open=false;q.bad=0;b.classList.add('used');$('stage').querySelectorAll('.tile.blink').forEach(t=>t.classList.remove('blink'));slots(q,a);
+    if(slot(q)<0)solved(q,both(q,q.a));else{tone([[880,.12,0]]);say([[BASE[q.k]?c:c.toLowerCase(),q.k]])}
+  }else{q.miss++;q.bad++;no();b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),450);
+    if(q.bad>=2){const t=[...$('stage').querySelectorAll('.tile:not(.used)')].find(t=>t.textContent===q.sl[a].c);t&&t.classList.add('blink')}}
+}
+function finish(st,score){
+  if(st>(S.best[G.mode]||0)){S.best[G.mode]=st;save()}
+  draw('done');$('dStars').textContent='⭐'.repeat(st)+'☆'.repeat(3-st);$('dScore').textContent=score;
+  $('dEm').textContent=['🌟','🎨','🏆'][st-1];const m=['Good try! Play again!','Great job!','Color champion!'][st-1];$('dMsg').textContent=m;ok();say([[m,'en']]);
+}
+$('againBtn').onclick=start;$('doneHome').onclick=()=>show('home');
+home();
+</script>
+</body>
+</html>
